@@ -1,3 +1,0 @@
-module WhosThatPokemon {
-    requires javacsv;
-}

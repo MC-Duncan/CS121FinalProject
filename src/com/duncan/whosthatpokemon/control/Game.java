@@ -30,8 +30,6 @@ public class Game {
 			while (playing) {
 				Pokemon pokemon = this.getSessionPokemon();
 
-				System.out.println("pokemon.sequence/name=[" + pokemon.getSequence() + "/" + pokemon.getName() + "]");
-
 				Session session = new Session(player, pokemon);
 
 				session.initSession();
@@ -60,10 +58,18 @@ public class Game {
 	}
 
 	protected Pokemon getSessionPokemon() {
-		int pokemonIndex = Util.rollDice(this.pokemonList.size());
+		Pokemon pokemon = null;
 
-		Pokemon pokemon = this.pokemonList.get(pokemonIndex);
-		this.pokemonList.remove(pokemonIndex);
+		if (this.pokemonList.size() > 0) {
+			int pokemonIndex;
+			if (this.pokemonList.size() != 1) {
+				pokemonIndex = Util.rollDice(this.pokemonList.size());
+			} else {
+				pokemonIndex = 0;
+			}
+			pokemon = this.pokemonList.get(pokemonIndex);
+			this.pokemonList.remove(pokemonIndex);
+		}
 
 		return pokemon;
 	}

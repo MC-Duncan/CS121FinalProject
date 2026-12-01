@@ -2,6 +2,10 @@ JAVA = java
 JAVAC = javac
 SRC_DIR = src
 OUT_DIR = bin
+LIB_DIR = lib
+RES_DIR = res
+
+CLASSPATH = $(OUT_DIR):$(LIB_DIR)/*
 
 SOURCES := ${shell find $(SRC_DIR) -name "*.java"}
 
@@ -10,7 +14,8 @@ clean:
 
 build: clean
 	mkdir -p $(OUT_DIR)
-	$(JAVAC) -d $(OUT_DIR) $(SOURCES)
+	$(JAVAC) -cp "$(LIB_DIR)/*" -d $(OUT_DIR) $(SOURCES)
+	cp -R $(RES_DIR)/* $(OUT_DIR)/
 
 run: build
-	$(JAVA) -cp $(OUT_DIR) com.duncan.whosthatpokemon.MainRunner
+	$(JAVA) -cp "$(CLASSPATH)" com.duncan.whosthatpokemon.MainRunner

@@ -66,10 +66,18 @@ public class Session {
 	}
 
 	protected String getRoundAttrBasic() {
-		int attrIndex = Util.rollDice(this.attrList.size());
-
-		String roundAttr = this.attrList.get(attrIndex);
-		this.attrList.remove(attrIndex);
+		String roundAttr = null;
+		
+		if (this.attrList.size() > 0) {
+			int attrIndex;
+			if (this.attrList.size() != 1) {
+				attrIndex = Util.rollDice(this.attrList.size());
+			} else {
+				attrIndex = 0;
+			}
+			roundAttr = this.attrList.get(attrIndex);
+			this.attrList.remove(attrIndex);
+		}
 
 		return roundAttr;
 	}

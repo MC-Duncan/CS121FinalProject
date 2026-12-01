@@ -13,9 +13,13 @@ import com.duncan.whosthatpokemon.data.Pokemon;
 public class Util {
 
 	public static int rollDice(int maxPip) {
+		if (maxPip == 0) {
+			return 0;
+		}
+		
 		double randomVal = ThreadLocalRandom.current().nextDouble();
-
-		return ((int) Math.round(randomVal * maxPip)) - 1;
+		System.out.println(randomVal + ", " + maxPip);
+		return ((int) Math.round(randomVal * (maxPip - 1)));
 	}
 
 	public static List<Pokemon> loadPokemonList() {
