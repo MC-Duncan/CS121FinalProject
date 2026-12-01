@@ -18,7 +18,6 @@ public class Util {
 		}
 		
 		double randomVal = ThreadLocalRandom.current().nextDouble();
-		System.out.println(randomVal + ", " + maxPip);
 		return ((int) Math.round(randomVal * (maxPip - 1)));
 	}
 
