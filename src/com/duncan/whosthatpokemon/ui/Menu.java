@@ -63,23 +63,77 @@ public class Menu {
 		return response;
 	}
 
-	public String displaySessionMenu() {
-		String response = null;
+	public void displaySessionMenu() {
 
 		StringBuffer sb = new StringBuffer();
 
-		sb.append("" + LS);
+		sb.append("I am thinking of a Pokemon, and I want you to guess it!" + LS);
 
 		System.out.println(sb.toString());
-		
-		return response;
 
 	}
 
-	public String displayRoundMenu() {
+	public String displayRoundMenu(String attr, String value) {
+		StringBuffer sb = new StringBuffer();
+
+		sb.append("Who's that Pokemon?!" + LS);
+		sb.append(LS);
+		sb.append(attr + ": " + value + LS);
+		sb.append(LS);
+		sb.append("Enter a Pokemon's Name: ");
+		
+		System.out.println(sb.toString());
+
 		String response = null;
+		response = this.getInput();
+
+		System.out.println(LS);
 
 		return response;
+	}
+
+	public String displayPlayAgainMenu() {
+		StringBuffer sb = new StringBuffer();
+
+		sb.append("Would you like to play again? (Y/N): ");
+
+		System.out.println(sb.toString());
+
+		String response = null;
+		response = this.getInput();
+
+		return response;
+	}
+
+	public void displayThanksForPlaying() {
+		StringBuffer sb = new StringBuffer();
+
+		sb.append("Thank you for playing Who's That Pokemon?!" + LS);
+		sb.append("I hope you play again soon!");
+
+		System.out.println(sb.toString());
+	}
+
+	public void displayYouWonMenu(String playerName) {
+		StringBuffer sb = new StringBuffer();
+
+		sb.append("Congratulations, " + playerName + ", you guessed the right Pokemon and won!");
+		sb.append("You are offically a Pokemon Master! But can you guess the others?");
+
+		System.out.println(sb.toString());
+	}
+
+	public void displayWrongAnswerMenu() {
+		
+	}
+
+	public void displayYouLoseMenu(String playerName) {
+		StringBuffer sb = new StringBuffer();
+
+		sb.append("I'm sorry, " + playerName + ", but you failed to guess the correct Pokemon");
+		sb.append("Try again and see if you can get it right!");
+
+		System.out.println(sb.toString());
 	}
 
 }
