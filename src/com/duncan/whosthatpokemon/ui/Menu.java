@@ -124,7 +124,7 @@ public class Menu {
 	}
 
 	public void displayWrongAnswerMenu() {
-		
+		System.out.println("I'm sorry, that is not the right Pokemon."  + LS);
 	}
 
 	public void displayYouLoseMenu(String playerName) {
